@@ -1,78 +1,100 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Генератор цитат</title>
-<link rel="stylesheet" href="style.css">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 100 100'%3E%3Cpath d='M50 12c-24 0-42 15.5-42 35 0 9.5 4.5 18 12 24.2L13 88l21.5-8.2C39.3 81.2 44.5 82 50 82c24 0 42-15.5 42-35S74 12 50 12z' fill='%23000'/%3E%3Cpath d='M36 33c-3 0-5 2-4 5 2 5 6 7 6 11 0 4-3 7-7 7s-7-3-7-8c0-9 6-15 12-15zm28 0c-3 0-5 2-4 5 2 5 6 7 6 11 0 4-3 7-7 7s-7-3-7-8c0-9 6-15 12-15z' fill='%23fff'/%3E%3C/svg%3E">
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Генератор цитат</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 100 100'%3E%3Cpath d='M50 12c-24 0-42 15.5-42 35 0 9.5 4.5 18 12 24.2L13 88l21.5-8.2C39.3 81.2 44.5 82 50 82c24 0 42-15.5 42-35S74 12 50 12z' fill='%23000'/%3E%3Cpath d='M36 33c-3 0-5 2-4 5 2 5 6 7 6 11 0 4-3 7-7 7s-7-3-7-8c0-9 6-15 12-15zm28 0c-3 0-5 2-4 5 2 5 6 7 6 11 0 4-3 7-7 7s-7-3-7-8c0-9 6-15 12-15z' fill='%23fff'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
-<main class="card">
-  <div class="top-bar">
-    <div class="lang-wrap">
-      <div class="lang" role="group" aria-label="Language / Язык">
-        <button id="langRu" aria-pressed="true">RU</button>
-        <button id="langEn" aria-pressed="false">EN</button>
+  <main class="card">
+    <header class="top-bar">
+      <div class="lang-wrap">
+        <div class="lang" role="group" aria-label="Language">
+          <button id="langRu" type="button" aria-pressed="true">RU</button>
+          <button id="langEn" type="button" aria-pressed="false">EN</button>
+        </div>
       </div>
+
+      <h1>
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 2C6.48 2 2 5.92 2 10.75c0 2.75 1.44 5.21 3.7 6.84L4 22l4.86-2.06c1.01.24 2.06.36 3.14.36 5.52 0 10-3.92 10-8.75S17.52 2 12 2zm-2.5 11.5c-1.38 0-2.5-1.12-2.5-2.5 0-2.21 1.79-4 4-4v1.5c-.83 0-1.5.67-1.5 1.5 0 .28.22.5.5.5.83 0 1.5.67 1.5 1.5s-.67 1.5-1.5 1.5zm5 0c-1.38 0-2.5-1.12-2.5-2.5 0-2.21 1.79-4 4-4v1.5c-.83 0-1.5.67-1.5 1.5 0 .28.22.5.5.5.83 0 1.5.67 1.5 1.5s-.67 1.5-1.5 1.5z"/>
+        </svg>
+        <span data-i18n="title">Генератор цитат</span>
+      </h1>
+
+      <button id="openFavs" class="fav-open" type="button" data-i18n-aria="openFavorites" aria-label="Открыть избранное">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+        </svg>
+        <span data-i18n="favorites">Избранное</span>
+        <span id="favCount" class="badge">0</span>
+      </button>
+    </header>
+
+    <section class="stage" aria-live="polite">
+      <svg class="deco left" width="44" height="44" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M4.58 17.34C3.61 16.21 3 14.84 3 13c0-3.87 3.13-7 7-7v3c-1.66 0-3 1.34-3 3 0 .55.45 1 1 1 1.66 0 3 1.34 3 3s-1.34 3-3 3c-1.39 0-2.59-.67-3.42-1.66zm10 0C13.61 16.21 13 14.84 13 13c0-3.87 3.13-7 7-7v3c-1.66 0-3 1.34-3 3 0 .55.45 1 1 1 1.66 0 3 1.34 3 3s-1.34 3-3 3c-1.39 0-2.59-.67-3.42-1.66z"/>
+      </svg>
+
+      <p id="text" class="quote-text">Загрузка…</p>
+      <div id="author" class="author"></div>
+
+      <div id="filter" class="filter" hidden>
+        <span id="filterText"></span>
+        <button id="filterReset" class="filter-x" type="button" data-i18n="allAuthors" data-i18n-aria="allAuthorsAria">Все авторы ✕</button>
+      </div>
+
+      <svg class="deco right" width="44" height="44" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M4.58 17.34C3.61 16.21 3 14.84 3 13c0-3.87 3.13-7 7-7v3c-1.66 0-3 1.34-3 3 0 .55.45 1 1 1 1.66 0 3 1.34 3 3s-1.34 3-3 3c-1.39 0-2.59-.67-3.42-1.66zm10 0C13.61 16.21 13 14.84 13 13c0-3.87 3.13-7 7-7v3c-1.66 0-3 1.34-3 3 0 .55.45 1 1 1 1.66 0 3 1.34 3 3s-1.34 3-3 3c-1.39 0-2.59-.67-3.42-1.66z"/>
+      </svg>
+    </section>
+
+    <div class="actions">
+      <button id="newBtn" class="btn btn-primary" type="button">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/>
+          <path d="M21 3v5h-5"/>
+        </svg>
+        <span data-i18n="newQuote">Новая цитата</span>
+      </button>
+
+      <button id="copyBtn" class="btn btn-ghost" type="button">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect width="14" height="14" x="8" y="8" rx="2"/>
+          <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>
+        </svg>
+        <span data-i18n="copy">Копировать</span>
+      </button>
+
+      <button id="favBtn" class="btn btn-ghost" type="button" aria-pressed="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+        </svg>
+        <span id="favLabel" data-i18n="favAdd">В избранное</span>
+      </button>
     </div>
-    <h1>
-      <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/><path d="M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/></svg>
-      <span data-i18n="title">Генератор цитат</span>
-    </h1>
-    <button class="fav-open" id="openFavs" data-i18n-aria="openFavorites" aria-label="Открыть избранное">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
-      <span data-i18n="favorites">Избранное</span>
-      <span class="badge" id="favCount">0</span>
-    </button>
-  </div>
 
+    <p class="hint" data-i18n-html="hint">Нажмите на кнопку, чтобы получить новую цитату.<br>Нажмите на имя автора — и будут появляться только его цитаты.</p>
+    <p id="note" class="note" role="status"></p>
+  </main>
 
-  <section class="stage" aria-live="polite">
-    <svg class="deco left" width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/><path d="M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/></svg>
-    <svg class="deco right" width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/><path d="M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/></svg>
-    <p class="quote-text" id="text">Загрузка…</p>
-    <div class="author" id="author"></div>
-    <div class="filter" id="filter" hidden>
-      <span id="filterText"></span>
-      <button class="filter-x" id="filterReset" data-i18n="allAuthors" data-i18n-aria="allAuthorsAria" aria-label="Показывать цитаты всех авторов">Все авторы ✕</button>
+  <div id="overlay" class="overlay"></div>
+  <aside id="panel" class="panel" aria-hidden="true" aria-labelledby="panelTitle">
+    <div class="panel-head">
+      <h2 id="panelTitle">Избранное (0)</h2>
+      <button id="closePanel" class="icon-btn" type="button" data-i18n-aria="close" aria-label="Закрыть">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+        </svg>
+      </button>
     </div>
-  </section>
+    <div id="panelBody" class="panel-body"></div>
+  </aside>
 
-  <div class="actions">
-    <button class="btn btn-primary" id="newBtn">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 18h1.4c1.3 0 2.5-.6 3.3-1.7l6.1-8.6c.7-1.1 2-1.7 3.3-1.7H22"/><path d="m18 2 4 4-4 4"/><path d="M2 6h1.9c1.5 0 2.9.9 3.6 2.2"/><path d="M22 18h-5.9c-1.3 0-2.6-.7-3.3-1.8l-.5-.8"/><path d="m18 14 4 4-4 4"/></svg>
-      <span data-i18n="newQuote">Новая цитата</span>
-    </button>
-    <button class="btn btn-ghost" id="copyBtn">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
-      <span data-i18n="copy">Копировать</span>
-    </button>
-    <button class="btn btn-ghost" id="favBtn" aria-pressed="false">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
-      <span id="favLabel">В избранное</span>
-    </button>
-  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <p class="hint" data-i18n-html="hint">Нажмите на кнопку, чтобы получить новую цитату.<br>Нажмите на имя автора — и будут появляться только его цитаты.</p>
-  <p class="note" id="note"></p>
-</main>
-
-<div class="overlay" id="overlay"></div>
-<aside class="panel" id="panel" aria-hidden="true" aria-labelledby="panelTitle">
-  <div class="panel-head">
-    <h2 id="panelTitle"></h2>
-    <button class="icon-btn" id="closePanel" data-i18n-aria="close" aria-label="Закрыть">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
-    </button>
-  </div>
-  <div class="panel-body" id="panelBody"></div>
-</aside>
-
-<div class="toast" id="toast" role="status"></div>
-
-<script src="script.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>
